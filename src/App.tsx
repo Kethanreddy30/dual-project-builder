@@ -3,10 +3,29 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './com
 import { Badge } from './components/ui/badge'
 import { Button } from './components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs'
-import { Code2, Database, Github, Linkedin, Mail, Phone, Briefcase, GraduationCap, Award, ExternalLink } from 'lucide-react'
+import {
+  Code2,
+  Database,
+  Github,
+  Linkedin,
+  Mail,
+  Phone,
+  Briefcase,
+  GraduationCap,
+  Award,
+  Brain,
+  Activity,
+  Eye,
+  Cpu,
+  ChevronRight,
+} from 'lucide-react'
+import RAGAssistant from './components/RAGAssistant'
+import DataPipelineVisualizer from './components/DataPipelineVisualizer'
+import VehicleClassifier from './components/VehicleClassifier'
 
 function App() {
   const [activeTab, setActiveTab] = useState('fullstack')
+  const [aiProjectTab, setAiProjectTab] = useState('rag')
 
   return (
     <div className="min-h-screen bg-background">
@@ -16,7 +35,7 @@ function App() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-4xl font-bold tracking-tight text-foreground">Kethan Reddy</h1>
-              <p className="mt-2 text-lg text-muted-foreground">Software Developer & Data Engineer</p>
+              <p className="mt-2 text-lg text-muted-foreground">Data Engineer & AI Researcher</p>
             </div>
             <div className="flex gap-4">
               <Button variant="ghost" size="icon" asChild>
@@ -68,9 +87,9 @@ function App() {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  Passionate software developer with a strong foundation in building end-to-end applications. 
-                  Experienced in understanding real-world problems, designing practical solutions, and delivering 
-                  reliable software. Eager to explore new technologies, collaborate with cross-functional teams, 
+                  Passionate software developer with a strong foundation in building end-to-end applications.
+                  Experienced in understanding real-world problems, designing practical solutions, and delivering
+                  reliable software. Eager to explore new technologies, collaborate with cross-functional teams,
                   and deliver high-quality solutions.
                 </p>
               </CardContent>
@@ -177,7 +196,7 @@ function App() {
                 <div>
                   <h4 className="font-semibold mb-3">Programming & Web Development</h4>
                   <div className="flex flex-wrap gap-2">
-                    {['HTML', 'CSS', 'JavaScript', 'MERN Stack', 'C++', 'Java', 'Python'].map(skill => (
+                    {['HTML', 'CSS', 'JavaScript', 'MERN Stack', 'C++', 'Java', 'Python'].map((skill) => (
                       <Badge key={skill}>{skill}</Badge>
                     ))}
                   </div>
@@ -185,7 +204,7 @@ function App() {
                 <div>
                   <h4 className="font-semibold mb-3">Tools & Platforms</h4>
                   <div className="flex flex-wrap gap-2">
-                    {['GitHub', 'VS Code', 'Postman', 'AWS', 'XAMPP'].map(skill => (
+                    {['GitHub', 'VS Code', 'Postman', 'AWS', 'XAMPP'].map((skill) => (
                       <Badge key={skill} variant="secondary">{skill}</Badge>
                     ))}
                   </div>
@@ -193,7 +212,7 @@ function App() {
                 <div>
                   <h4 className="font-semibold mb-3">Soft Skills</h4>
                   <div className="flex flex-wrap gap-2">
-                    {['Problem Solving', 'Analytical Thinking', 'Teamwork', 'Adaptability', 'Communication'].map(skill => (
+                    {['Problem Solving', 'Analytical Thinking', 'Teamwork', 'Adaptability', 'Communication'].map((skill) => (
                       <Badge key={skill} variant="outline">{skill}</Badge>
                     ))}
                   </div>
@@ -211,9 +230,9 @@ function App() {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  Data Engineer with a strong foundation in data analysis and data-driven problem solving. 
-                  Comfortable working with data, understanding systems, and contributing to reliable solutions. 
-                  Eager to learn new technologies, adapt to evolving tools, and grow in real-world data 
+                  Data Engineer with a strong foundation in data analysis and data-driven problem solving.
+                  Comfortable working with data, understanding systems, and contributing to reliable solutions.
+                  Eager to learn new technologies, adapt to evolving tools, and grow in real-world data
                   engineering environments.
                 </p>
               </CardContent>
@@ -266,69 +285,115 @@ function App() {
               </div>
             </div>
 
-            {/* Projects */}
+            {/* ===================== AI PROJECTS SECTION ===================== */}
             <div>
-              <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Database className="h-8 w-8" />
-                AI & Data Engineering Projects
-              </h2>
-              <div className="grid md:grid-cols-2 gap-6">
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardHeader>
-                    <CardTitle>Vehicle Type Classification System</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground">
-                      <li>Built automated vehicle classification pipeline using object detection and deep learning</li>
-                      <li>Applied image preprocessing and feature extraction for improved accuracy</li>
-                      <li>Evaluated model performance on large-scale datasets for traffic monitoring</li>
-                    </ul>
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      <Badge variant="outline">Deep Learning</Badge>
-                      <Badge variant="outline">Computer Vision</Badge>
-                      <Badge variant="outline">Object Detection</Badge>
-                    </div>
-                  </CardContent>
-                </Card>
+              <div className="flex items-center gap-3 mb-2">
+                <h2 className="text-3xl font-bold flex items-center gap-3">
+                  <Brain className="h-8 w-8 text-primary" />
+                  AI & Data Engineering Projects
+                </h2>
+                <Badge className="text-xs bg-primary/20 text-primary border-primary/30 border">Interactive Demos</Badge>
+              </div>
+              <p className="text-muted-foreground text-sm mb-6">
+                Live, interactive demonstrations of each AI project from the resume — click through each tab to
+                explore the working systems.
+              </p>
 
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardHeader>
-                    <CardTitle>Fuzzy-Based Intelligent Decision System</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground">
-                      <li>Designed fuzzy inference system to handle uncertainty in decision-making</li>
-                      <li>Integrated rule-based reasoning with optimization techniques</li>
-                      <li>Validated system behavior through simulations for improved consistency</li>
-                    </ul>
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      <Badge variant="outline">Fuzzy Logic</Badge>
-                      <Badge variant="outline">AI Systems</Badge>
-                      <Badge variant="outline">Optimization</Badge>
+              {/* Project cards summary row */}
+              <div className="grid md:grid-cols-3 gap-4 mb-8">
+                {[
+                  {
+                    id: 'rag',
+                    icon: Brain,
+                    color: 'text-purple-400',
+                    bg: 'bg-purple-400/10',
+                    border: 'border-purple-400/20',
+                    title: 'GenAI RAG System',
+                    desc: 'Context-aware Q&A with semantic retrieval',
+                    tags: ['RAG', 'LLM', 'Semantic Search'],
+                  },
+                  {
+                    id: 'pipeline',
+                    icon: Activity,
+                    color: 'text-emerald-400',
+                    bg: 'bg-emerald-400/10',
+                    border: 'border-emerald-400/20',
+                    title: 'Data Pipeline',
+                    desc: 'Real-time ETL with Kafka & Spark simulation',
+                    tags: ['Kafka', 'Spark', 'ETL'],
+                  },
+                  {
+                    id: 'vehicle',
+                    icon: Eye,
+                    color: 'text-amber-400',
+                    bg: 'bg-amber-400/10',
+                    border: 'border-amber-400/20',
+                    title: 'Vehicle Classifier',
+                    desc: 'YOLOv8 + EfficientNet detection demo',
+                    tags: ['YOLO', 'CV', 'Deep Learning'],
+                  },
+                ].map((project) => (
+                  <button
+                    key={project.id}
+                    onClick={() => setAiProjectTab(project.id)}
+                    className={`text-left p-4 rounded-xl border transition-all duration-200 hover:shadow-md ${
+                      aiProjectTab === project.id
+                        ? `${project.bg} ${project.border} shadow-md`
+                        : 'bg-card border-border hover:border-primary/20'
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className={`p-2 rounded-lg ${project.bg} border ${project.border}`}>
+                        <project.icon className={`h-5 w-5 ${project.color}`} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold text-sm">{project.title}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{project.desc}</p>
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          {project.tags.map((t) => (
+                            <span key={t} className="text-[9px] bg-muted/60 text-muted-foreground px-1.5 py-0.5 rounded-full border border-border/60">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <ChevronRight className={`h-4 w-4 flex-shrink-0 mt-0.5 transition-colors ${aiProjectTab === project.id ? project.color : 'text-muted-foreground/40'}`} />
                     </div>
-                  </CardContent>
-                </Card>
+                  </button>
+                ))}
+              </div>
 
-                <Card className="hover:shadow-lg transition-shadow md:col-span-2">
-                  <CardHeader>
-                    <CardTitle>GenAI RAG-Based Smart Information System</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground">
-                      <li>Developed Retrieval-Augmented Generation (RAG) system for context-aware responses</li>
-                      <li>Implemented document indexing, semantic search, and prompt orchestration</li>
-                      <li>Built end-to-end pipeline for intelligent query handling and knowledge retrieval</li>
-                    </ul>
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      <Badge variant="outline">GenAI</Badge>
-                      <Badge variant="outline">RAG</Badge>
-                      <Badge variant="outline">Semantic Search</Badge>
-                      <Badge variant="outline">NLP</Badge>
-                    </div>
-                  </CardContent>
-                </Card>
+              {/* AI Project Tabs */}
+              <div className="bg-card border border-border rounded-2xl overflow-hidden">
+                <div className="border-b border-border bg-muted/30 px-4 py-2 flex gap-1">
+                  {[
+                    { id: 'rag', label: 'RAG Assistant', icon: Brain, color: 'text-purple-400' },
+                    { id: 'pipeline', label: 'Data Pipeline', icon: Activity, color: 'text-emerald-400' },
+                    { id: 'vehicle', label: 'Vehicle Classifier', icon: Eye, color: 'text-amber-400' },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setAiProjectTab(tab.id)}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
+                        aiProjectTab === tab.id
+                          ? 'bg-background border border-border shadow-sm text-foreground'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      <tab.icon className={`h-3.5 w-3.5 ${aiProjectTab === tab.id ? tab.color : ''}`} />
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="p-6">
+                  {aiProjectTab === 'rag' && <RAGAssistant />}
+                  {aiProjectTab === 'pipeline' && <DataPipelineVisualizer />}
+                  {aiProjectTab === 'vehicle' && <VehicleClassifier />}
+                </div>
               </div>
             </div>
+            {/* ===================== END AI PROJECTS ===================== */}
 
             {/* Skills */}
             <Card>
@@ -339,7 +404,7 @@ function App() {
                 <div>
                   <h4 className="font-semibold mb-3">Data & AI Technologies</h4>
                   <div className="flex flex-wrap gap-2">
-                    {['Python', 'SQL', 'Deep Learning', 'Computer Vision', 'Data Analytics', 'GenAI (RAG)'].map(skill => (
+                    {['Python', 'SQL', 'Deep Learning', 'Computer Vision', 'Data Analytics', 'GenAI (RAG)'].map((skill) => (
                       <Badge key={skill}>{skill}</Badge>
                     ))}
                   </div>
@@ -347,7 +412,7 @@ function App() {
                 <div>
                   <h4 className="font-semibold mb-3">Tools & Platforms</h4>
                   <div className="flex flex-wrap gap-2">
-                    {['GitHub', 'VS Code', 'Jupyter Notebook', 'Google Colab', 'AWS'].map(skill => (
+                    {['GitHub', 'VS Code', 'Jupyter Notebook', 'Google Colab', 'AWS'].map((skill) => (
                       <Badge key={skill} variant="secondary">{skill}</Badge>
                     ))}
                   </div>
@@ -355,7 +420,7 @@ function App() {
                 <div>
                   <h4 className="font-semibold mb-3">Soft Skills</h4>
                   <div className="flex flex-wrap gap-2">
-                    {['Problem Solving', 'Analytical Thinking', 'Teamwork', 'Adaptability', 'Communication'].map(skill => (
+                    {['Problem Solving', 'Analytical Thinking', 'Teamwork', 'Adaptability', 'Communication'].map((skill) => (
                       <Badge key={skill} variant="outline">{skill}</Badge>
                     ))}
                   </div>
@@ -447,7 +512,7 @@ function App() {
       <footer className="border-t border-border mt-16 py-8 bg-muted/30">
         <div className="container mx-auto px-6 text-center text-sm text-muted-foreground">
           <p>&copy; 2025 Kethan Reddy. All rights reserved.</p>
-          <p className="mt-2">Built with React, TypeScript, and Tailwind CSS</p>
+          <p className="mt-2">Built with React, TypeScript, Tailwind CSS · AI Projects: RAG · Data Pipeline · Computer Vision</p>
         </div>
       </footer>
     </div>
